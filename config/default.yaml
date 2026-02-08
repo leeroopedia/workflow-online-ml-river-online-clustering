@@ -1,0 +1,23 @@
+# Online Clustering — Default Configuration
+# ==========================================
+# Override any value via CLI flags or by creating a new YAML file.
+
+data:
+  source: synthetic          # "synthetic" or "csv"
+  csv_path: null             # Path to CSV when source=csv
+  n_samples: 500             # Synthetic data: number of samples
+  n_features: 2              # Synthetic data: feature dimensionality
+  n_clusters: 3              # Synthetic data: ground-truth clusters
+  cluster_std: 1.0           # Synthetic data: cluster spread
+  seed: 42
+
+preprocessing:
+  scaler: standard           # "standard", "minmax", or "none"
+
+model:
+  algorithm: kmeans          # kmeans | dbstream | denstream | clustream | streamkmeans
+  params: {}                 # Algorithm-specific overrides (see README)
+
+evaluation:
+  metric: silhouette         # silhouette | adjusted_rand | rand | v_measure | ...
+  print_every: 100           # Print metric every N samples (0 = silent)

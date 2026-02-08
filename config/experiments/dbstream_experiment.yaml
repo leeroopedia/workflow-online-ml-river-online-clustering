@@ -1,0 +1,25 @@
+# Experiment: DBSTREAM with density-based clustering
+# ===================================================
+
+data:
+  source: synthetic
+  n_samples: 1000
+  n_features: 2
+  n_clusters: 4
+  cluster_std: 0.8
+  seed: 123
+
+preprocessing:
+  scaler: minmax
+
+model:
+  algorithm: dbstream
+  params:
+    clustering_threshold: 1.5
+    fading_factor: 0.05
+    cleanup_interval: 4
+    intersection_factor: 0.5
+
+evaluation:
+  metric: silhouette
+  print_every: 200
